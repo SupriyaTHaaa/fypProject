@@ -6,8 +6,10 @@ import Deal from "./Deal/Deal";
 import HomeCategory from "./HomeCategory/HomeCategory";
 import Button from "@mui/material/Button";
 import StorefrontIcon from "@mui/icons-material/Storefront";
+import { useNavigate } from "react-router";
 
 const Home = () => {
+   const navigate = useNavigate();
   return (
     <div className="space-y-10">
       <h1 className="text-xl font-bold mb-4 text-center">Shop Our Clothes</h1>
@@ -46,8 +48,12 @@ const Home = () => {
           </p>
 
           <div className="pt-6 flex justify-center">
-            <Button startIcon={<StorefrontIcon/>} variant='contained'>
-                Become Seller
+            <Button
+              onClick={() => navigate("/become-seller")}
+              startIcon={<StorefrontIcon />}
+              variant="contained"
+            >
+              Become Seller
             </Button>
           </div>
         </div>

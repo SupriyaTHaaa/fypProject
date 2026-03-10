@@ -1,9 +1,11 @@
-import { Button } from "@mui/material";
+import { Button, Snackbar } from "@mui/material";
 import React, { useState } from "react";
 import LoginForm from "./LoginForm";
 import SignupForm from "./SignupForm";
+import store, { useAppSelector } from "../Redux Toolkit/store";
 
 const Auth = () => {
+  const {auth}=useAppSelector(store=>store)
   const [isLogin, setIsLogin] = useState(false);
 
   return (
@@ -35,6 +37,12 @@ const Auth = () => {
           </div>
         </div>
       </div>
+      <Snackbar
+        open={auth.otpSent}
+        autoHideDuration={6000}
+        // onClose={handleClose}
+        message="OTP sent successfully!"
+      />
     </div>
   );
 };

@@ -16,9 +16,11 @@ import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
 import StorefrontIcon from "@mui/icons-material/Storefront";
 import { Avatar } from "@mui/material";
 import { useNavigate } from "react-router";
+import store, { useAppSelector } from "../../Redux Toolkit/store";
 
 
 const Navbar = () => {
+  const {user}=useAppSelector(store=>store)
   const theme = useTheme();
   const isLarge = useMediaQuery(theme.breakpoints.up("lg"));
   const [showSheet, setShowSheet] = useState(false);
@@ -37,7 +39,12 @@ const Navbar = () => {
                 <MenuIcon className="text-gray-700" sx={{ fontSize: 29 }} />
               </IconButton>
             )}
-            <h1 onClick={()=>navigate("/")} className="logo text-2xl md:text-2xl cursor-pointer">Crystal Thread</h1>
+            <h1
+              onClick={() => navigate("/")}
+              className="logo text-2xl md:text-2xl cursor-pointer"
+            >
+              Crystal Thread
+            </h1>
           </div>
           <ul className="flex items-center font-medium text-gray-800">
             {mainCategory.map((item) => (
@@ -63,16 +70,23 @@ const Navbar = () => {
           <IconButton>
             <SearchIcon sx={{ fontSize: 29 }} />
           </IconButton>
-          {false ? (
-            <Button onClick={() => navigate("/account")} className="flex items-center gap-2">
+          {user.user?.fullName ? (
+            <Button
+              onClick={() => navigate("/account")}
+              className="flex items-center gap-2"
+            >
               <Avatar
                 src="https://falgowski.com/wp-content/uploads/2023/03/pixabay.jpg"
                 sx={{ width: 29, height: 29 }}
               />
-              <h1>Supri</h1>
+              <h1>{user.user?.fullName}</h1>
             </Button>
           ) : (
-            <Button onClick={()=>navigate('/login')} variant="contained" startIcon={<AccountCircleIcon />}>
+            <Button
+              onClick={() => navigate("/login")}
+              variant="contained"
+              startIcon={<AccountCircleIcon />}
+            >
               Login
             </Button>
           )}
@@ -82,7 +96,11 @@ const Navbar = () => {
           <IconButton>
             <AddShoppingCartIcon sx={{ fontSize: 29 }} />
           </IconButton>
-          <Button onClick={()=>navigate("/become-seller")} startIcon={<StorefrontIcon />} variant="outlined">
+          <Button
+            onClick={() => navigate("/become-seller")}
+            startIcon={<StorefrontIcon />}
+            variant="outlined"
+          >
             Become Seller
           </Button>
         </div>

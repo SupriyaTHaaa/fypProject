@@ -16,10 +16,24 @@ import SellerDashboard from "./seller/SellerDashboard/SellerDashboard";
 import BecomeSeller from "./Auth/BecomeSeller/BecomeSeller";
 import CustomerRoutes from "./routes/CustomerRoutes";
 import Auth from "./Auth/Auth";
+import Dashboard from "./admin/Dashboard/Dashboard";
+import { useAppDispatch, useAppSelector } from "./Redux Toolkit/store";
+import { useEffect } from "react";
+import { fetchUserProfile } from "./Redux Toolkit/features/customer/userSlice";
 
 
 function App() {
-  
+  const dispatch = useAppDispatch();
+  const auth = useAppSelector((state) => state.auth);
+
+
+  useEffect(() => {
+    const jwt = localStorage.getItem("jwt");
+    if (jwt || auth.jwt) {
+      dispatch(fetchUserProfile(jwt));
+    }
+  }, [auth.jwt, dispatch]);
+
   return (
     <ThemeProvider theme={customTheme}>
       {/* <NavBar /> */}
@@ -32,6 +46,7 @@ function App() {
       <Routes>
         <Route path="/become-seller" element={<BecomeSeller />} />
         <Route path="/seller/*" element={<SellerDashboard />} />
+        <Route path="/admin/*" element={<Dashboard/>} />
         <Route path="/login/*" element={<Auth />} />
         <Route path="/*" element={<CustomerRoutes />} />
       </Routes>

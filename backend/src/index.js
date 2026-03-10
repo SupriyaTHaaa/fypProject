@@ -2,9 +2,12 @@ require("dotenv").config();
 const express = require("express");
 const connectDB = require("./db/db");
 const bodyParser = require("body-parser");
+const cors = require("cors");
 
 const app = express();
 const port = 8081;
+
+app.use(cors())
 
 // middleware
 app.use(bodyParser.json());
