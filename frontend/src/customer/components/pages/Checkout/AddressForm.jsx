@@ -4,8 +4,14 @@ import TextField from "@mui/material/TextField";
 import Grid from "@mui/material/Grid";
 import { useFormik } from "formik";
 import { Button } from "@mui/material";
+import { useAppDispatch } from "../../../../Redux Toolkit/store";
+import { createOrder } from "../../../../Redux Toolkit/features/customer/orderSlice";
+import { useNavigate } from "react-router";
 
-const AddressForm = () => {
+const AddressForm = ({ paymentGateway }) => {
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+
   const formik = useFormik({
     initialValues: {
       name: "",
@@ -16,10 +22,43 @@ const AddressForm = () => {
       pinCode: "",
       locality: "",
     },
-    onSubmit: (value) => {
-      console.log("Form Submitted", value);
+    onSubmit: async (values) => {
+      console.log("Form Submitted", values);
+
+      try {
+        const result = await dispatch(
+          createOrder({
+            address: values,
+            jwt: localStorage.getItem("jwt"),
+            paymentGateway,
+          }),
+        ).unwrap(); // unwrap lets us catch errors and read response
+
+        console.log("Order created:", result);
+
+        if (paymentGateway === "KHALTI") {
+          // backend returns khaltiLink for Khalti payments
+          if (result.khaltiLink) {
+            window.location.href = result.khaltiLink; // redirect to Khalti
+          } else {
+            alert("No Khalti payment link received. Check console.");
+            console.log("Full result:", result);
+          }
+        } else {
+          // COD — order created, go to orders page
+          alert("Order placed successfully! Pay on delivery.");
+          navigate("/account/orders");
+        }
+      } catch (error) {
+        console.error("Order creation failed:", error);
+        alert(
+          "Failed to create order: " +
+            (error?.message || JSON.stringify(error)),
+        );
+      }
     },
   });
+
   return (
     <div>
       <Box sx={{ width: "100%" }}>
@@ -49,6 +88,7 @@ const AddressForm = () => {
                 helperText={formik.touched.mobile && formik.errors.mobile}
               />
             </Grid>
+
             <Grid size={{ xs: 6 }}>
               <TextField
                 fullWidth
@@ -61,11 +101,12 @@ const AddressForm = () => {
                 helperText={formik.touched.pinCode && formik.errors.pinCode}
               />
             </Grid>
+
             <Grid size={{ xs: 12 }}>
               <TextField
                 fullWidth
                 name="address"
-                label="Address (house no, Building , street"
+                label="Address (house no, Building, street)"
                 value={formik.values.address}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
@@ -73,6 +114,7 @@ const AddressForm = () => {
                 helperText={formik.touched.address && formik.errors.address}
               />
             </Grid>
+
             <Grid size={{ xs: 12 }}>
               <TextField
                 fullWidth
@@ -87,6 +129,7 @@ const AddressForm = () => {
                 helperText={formik.touched.locality && formik.errors.locality}
               />
             </Grid>
+
             <Grid size={{ xs: 6 }}>
               <TextField
                 fullWidth
@@ -99,6 +142,7 @@ const AddressForm = () => {
                 helperText={formik.touched.city && formik.errors.city}
               />
             </Grid>
+
             <Grid size={{ xs: 6 }}>
               <TextField
                 fullWidth
@@ -111,8 +155,21 @@ const AddressForm = () => {
                 helperText={formik.touched.state && formik.errors.state}
               />
             </Grid>
+
             <Grid size={{ xs: 12 }}>
-              <Button sx={{py: "14px"}} type="submit" variant="contained"> Add Address</Button>
+              <Button
+                sx={{ py: "14px" }}
+                type="submit"
+                variant="contained"
+                fullWidth
+                disabled={formik.isSubmitting}
+              >
+                {formik.isSubmitting
+                  ? "Processing..."
+                  : paymentGateway === "KHALTI"
+                    ? "Proceed to Khalti Payment"
+                    : "Place COD Order"}
+              </Button>
             </Grid>
           </Grid>
         </form>

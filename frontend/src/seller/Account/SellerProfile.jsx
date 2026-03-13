@@ -2,8 +2,10 @@ import { Avatar, Button, Divider } from '@mui/material';
 import EditIcon from "@mui/icons-material/Edit";
 import React from 'react'
 import ProfileCard from '../../customer/components/pages/Account/ProfileFieldCard';
+import store, { useAppSelector } from '../../Redux Toolkit/store';
 
 const SellerProfile = () => {
+  const {seller} = useAppSelector(store=>store)
   return (
     <div className="lg:px-20 pt-5 pb-20 space-y-20">
       <div className="w-full lg:w-[70%]">
@@ -23,11 +25,11 @@ const SellerProfile = () => {
           />
         </div>
 
-        <ProfileCard keys={"Seller Name"} value={"Sita"} />
+        <ProfileCard keys={"Seller Name"} value={seller.profile?.sellerName} />
         <Divider />
-        <ProfileCard keys={"email"} value={"Sita@gmail.com"} />
+        <ProfileCard keys={"email"} value={seller.profile?.email} />
         <Divider />
-        <ProfileCard keys={"Mobile"} value={"9876543210"} />
+        <ProfileCard keys={"Mobile"} value={seller.profile?.mobile || "dummy mobile"} />
       </div>
     </div>
   );

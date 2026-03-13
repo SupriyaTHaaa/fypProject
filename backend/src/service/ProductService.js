@@ -76,7 +76,7 @@ class ProductService {
     try {
       const product = await Product.findByIdAndUpdate(
         productId,
-        updatedProductData,
+        updateProductData,
         { new: true }
       );
       return product;
@@ -108,7 +108,10 @@ class ProductService {
   }
 
   async getProductBySeller(sellerId) {
+    console.log("Seller ID at backend:", sellerId);
+
     return await Product.find({ seller: sellerId });
+
   }
 
   async getAllProducts(req) {
@@ -150,6 +153,7 @@ class ProductService {
     }
 
     const products = await Product.find(filterQuery)
+      .populate("seller", "businessDetails businessName email")
       .sort(sortQuery)
       .skip(req.pageNumber * 10)
       .limit(10);

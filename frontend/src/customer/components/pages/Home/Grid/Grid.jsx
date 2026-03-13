@@ -1,50 +1,66 @@
-import React from 'react'
-
-
+import React from "react";
+import { useAppSelector } from "../../../../../Redux Toolkit/store";
 
 const Grid = () => {
+  const category = useAppSelector(
+    (store) => store.homeCategory.homeCategories?.GRID,
+  );
+
+  
+  if (!category || category.length === 0) {
+    return (
+      <div className="text-center text-gray-500 py-10">
+        No grid items available.
+      </div>
+    );
+  }
+
   return (
     <div className="flex justify-center ">
       <div className="grid gap-3 grid-rows-12 grid-cols-12 lg:h-150 px-5 lg:px-20 ml-10">
+   
         <div className="col-span-4 row-span-11 text-white rounded-md">
           <img
             className="w-full h-full object-cover rounded-md"
-            src="/images/grid1.webp"
-            alt=""
+            src={category[0]?.image}
+            alt={category[0]?.name || ""}
           />
         </div>
+
         <div className="col-span-2 row-span-6 text-white rounded-md">
           <img
             className="w-full h-full object-cover rounded-md"
-            src="https://bohobeachhut.com/cdn/shop/products/boho-beach-hut-boho-dress-short-sleeve-dress-mini-dress-white-dress-hippie-dress-floral-dress-summer-dress-white-s-chic-white-summer-dress-34898052808899.jpg?v=1759851250&width=800"
-            alt=""
+            src={category[1]?.image}
+            alt={category[1]?.name || ""}
           />
         </div>
+
         <div className="col-span-4 row-span-6 text-white rounded-md">
           <img
             className="w-full h-full object-cover rounded-md"
-            src="https://i.pinimg.com/736x/93/fb/ec/93fbeccaa318587a07b742be1c7c42bb.jpg"
-            alt=""
+            src={category[2]?.image}
+            alt={category[2]?.name || ""}
           />
         </div>
 
         <div className="col-span-4 row-span-12 text-white rounded-md">
           <img
             className="w-full h-full object-cover rounded-md"
-            src="https://i.pinimg.com/736x/2e/af/01/2eaf01b89f186b2c54946807851f9d0d.jpg"
-            alt=""
+            src={category[3]?.image}
+            alt={category[3]?.name || ""}
           />
         </div>
+
         <div className="col-span-4 row-span-6 text-white rounded-md">
           <img
             className="w-full h-full object-cover rounded-md"
-            src="https://i.pinimg.com/736x/e0/c8/ba/e0c8bac47c1ade01690a96bfb2ea9d36.jpg"
-            alt=""
+            src={category[4]?.image}
+            alt={category[4]?.name || ""}
           />
         </div>
       </div>
     </div>
-  );
-}
+  );   
+};
 
-export default Grid
+export default Grid;

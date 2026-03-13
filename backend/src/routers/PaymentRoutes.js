@@ -4,13 +4,14 @@ const paymentController = require("../controller/paymentController");
 const orderController = require("../controller/orderController");
 const router = express.Router();
 
-
-
-
+router.post(
+  "/initiate",
+  authMiddleware,
+  paymentController.initiateKhaltiPayment,
+);
 
 router.post("/verify", authMiddleware, paymentController.verifyPayment);
 
 router.post("/cod/:orderId", authMiddleware, orderController.confirmCOD);
 
 module.exports = router;
-

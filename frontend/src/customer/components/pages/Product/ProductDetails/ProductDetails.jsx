@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import StarIcon from "@mui/icons-material/Star";
 import Divider from '@mui/material/Divider';
 import VerifiedUserIcon from '@mui/icons-material/VerifiedUser';
@@ -11,6 +11,10 @@ import AddIcon from "@mui/icons-material/Add";
 import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import SimilarProduct from './SimilarProduct';
+import store, { useAppDispatch, useAppSelector } from '../../../../../Redux Toolkit/store';
+import { fetchProductById } from '../../../../../Redux Toolkit/features/customer/productSlice';
+import { useParams } from 'react-router';
+import { addItemToCart } from '../../../../../Redux Toolkit/features/customer/cartSlice';
 
 const images = [
   "/images/b-hoodie.jpg",
@@ -20,17 +24,34 @@ const images = [
 
 const ProductDetails = () => {
     const [currentImage, setCurrentImage]=useState(0);
-    const [quantity, setQuantity] = useState(1)
+    const [quantity, setQuantity] = useState(1);
+    const dispatch=useAppDispatch();
+    const product=useAppSelector(store=>store.product)
+    const {productId,categoryId}=useParams();
+
+    useEffect(()=>{
+      dispatch(fetchProductById(productId))
+    },[dispatch])
 
     const handleChangeCurrentImage = (index) => setCurrentImage(index);
     const handleQuantityChange=(value )=>setQuantity(value+quantity)
+
+    const handleAddCartItem = ()=>{
+        const request = {
+          size:"M",
+          productId:product.product?._id,
+          quantity:quantity
+        }
+         dispatch(addItemToCart({jwt:localStorage.getItem("jwt"),request}))
+      }
+
 
   return (
     <div className="min-h-screen px-5 lg:px-20 pt-10">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
         <section className="flex flex-col lg:flex-row gap-5">
           <div className="w-full lg:w-[15%] flex  flex-col gap-3">
-            {images.map((item, index) => (
+            {product.product?.images.map((item, index) => (
               <img
                 onClick={() => handleChangeCurrentImage(index)}
                 className="lg:w-full w-12.5 cursor-pointer 
@@ -42,7 +63,7 @@ const ProductDetails = () => {
 
           <div className="w-full lg-w-[85%]">
             <img
-              src={images[currentImage]}
+              src={product.product?.images[currentImage]}
               className="w-full rounded-md"
               alt=""
             />
@@ -53,8 +74,7 @@ const ProductDetails = () => {
             Ghandruk Clothing
           </h1>
           <p className="text-gray-500 font-semibold">
-            {" "}
-            Back printed Black street wear hoodie{" "}
+            {product.product?.title}
           </p>
           <div className="flex justify-between items-center py-2 border border-gray-200 w-45 px-3 mt-5">
             <div className="flex gap-1 items-center">
@@ -67,9 +87,9 @@ const ProductDetails = () => {
 
           <div className="space-y-2 pt-5">
             <div className="flex gap-3 items-center price">
-              <span className="text-green-600 font-semibold">Rs 2500</span>
-              <span className="line-through text-gray-400">Rs 3000</span>
-              <span className="text-green-500 font-semibold">38% off</span>
+              <span className="text-green-600 font-semibold">Rs {product.product?.sellingPrice}</span>
+            <span className="line-through text-gray-400">Rs {product.product?.mrpPrice}</span>
+              <span className="text-green-500 font-semibold">{product.product?.discountPercent}% off</span>
             </div>
             <p className="text-sm">
               {" "}
@@ -124,6 +144,7 @@ const ProductDetails = () => {
               variant="outlined"
               fullWidth
               sx={{ py: "1rem" }}
+              onClick={handleAddCartItem}
             >
               Add to Bag
             </Button>
@@ -140,15 +161,7 @@ const ProductDetails = () => {
           <div className="mt-5">
             <p>
 
-              This black streetwear hoodie is designed for a bold and modern
-              urban look. Made from high-quality, breathable fabric, it provides
-              all-day comfort while keeping your style effortless. The hoodie
-              features a relaxed fit with a soft inner lining, making it perfect
-              for everyday wear in any season. Its minimalist black design
-              combined with a stylish back print adds a trendy streetwear vibe
-              that pairs easily with jeans, cargos, or joggers. Whether you're
-              heading out with friends or just keeping it casual, this hoodie
-              delivers both comfort and style.
+              {product.product?.description}
             </p>
           </div>
         </section>

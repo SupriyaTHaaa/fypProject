@@ -1,25 +1,31 @@
 export const womenLevelThree = [
-
   {
     name: "Tops",
     categoryId: "women_street_tops",
     parentCategoryId: "women_street_wear",
     parentCategoryName: "Street wear",
-    level: 3
+    level: 3,
+  },
+  {
+    name: "One-peice",
+    categoryId: "women_skirts",
+    parentCategoryId: "women_street_wear",
+    parentCategoryName: "Street wear",
+    level: 3,
   },
   {
     name: "Jeans",
     categoryId: "women_street_jeans",
     parentCategoryId: "women_street_wear",
     parentCategoryName: "Street wear",
-    level: 3
+    level: 3,
   },
   {
     name: "Jackets",
     categoryId: "women_street_jackets",
     parentCategoryId: "women_street_wear",
     parentCategoryName: "Street wear",
-    level: 3
+    level: 3,
   },
 
   {
@@ -27,21 +33,21 @@ export const womenLevelThree = [
     categoryId: "women_traditional_sarees",
     parentCategoryId: "women_traditional_wear",
     parentCategoryName: "Traditional wear",
-    level: 3
+    level: 3,
   },
   {
     name: "Kurtis",
     categoryId: "women_traditional_kurtis",
     parentCategoryId: "women_traditional_wear",
     parentCategoryName: "Traditional wear",
-    level: 3
+    level: 3,
   },
   {
     name: "Lehengas",
     categoryId: "women_traditional_lehengas",
     parentCategoryId: "women_traditional_wear",
     parentCategoryName: "Traditional wear",
-    level: 3
+    level: 3,
   },
 
   {
@@ -49,21 +55,21 @@ export const womenLevelThree = [
     categoryId: "women_sports_trackpants",
     parentCategoryId: "women_sports_wear",
     parentCategoryName: "Sports wear",
-    level: 3
+    level: 3,
   },
   {
     name: "Sports T-Shirts",
     categoryId: "women_sports_tshirts",
     parentCategoryId: "women_sports_wear",
     parentCategoryName: "Sports wear",
-    level: 3
+    level: 3,
   },
   {
     name: "Yoga Pants",
     categoryId: "women_sports_yogapants",
     parentCategoryId: "women_sports_wear",
     parentCategoryName: "Sports wear",
-    level: 3
+    level: 3,
   },
 
   {
@@ -71,21 +77,41 @@ export const womenLevelThree = [
     categoryId: "women_footwear_heels",
     parentCategoryId: "women_foot_wear",
     parentCategoryName: "Foot wear",
-    level: 3
+    level: 3,
   },
   {
     name: "Flats",
     categoryId: "women_footwear_flats",
     parentCategoryId: "women_foot_wear",
     parentCategoryName: "Foot wear",
-    level: 3
+    level: 3,
   },
   {
     name: "Sandals",
     categoryId: "women_footwear_sandals",
     parentCategoryId: "women_foot_wear",
     parentCategoryName: "Foot wear",
-    level: 3
-  }
-
+    level: 3,
+  },
+  {
+    name: "Night Gowns",
+    categoryId: "women_night_gowns",
+    parentCategoryId: "women_night_wear",
+    parentCategoryName: "Night wear",
+    level: 3,
+  },
+  {
+    name: "Sleep Shorts",
+    categoryId: "women_night_shorts",
+    parentCategoryId: "women_night_wear",
+    parentCategoryName: "Night wear",
+    level: 3,
+  },
+  {
+    name: "Pajama Sets",
+    categoryId: "women_night_pajamas",
+    parentCategoryId: "women_night_wear",
+    parentCategoryName: "Night wear",
+    level: 3,
+  },
 ];

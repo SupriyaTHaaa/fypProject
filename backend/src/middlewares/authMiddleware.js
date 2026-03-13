@@ -5,6 +5,7 @@ const jwtProvider = require("../util/jwtProvider");
 const authMiddleware = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
+    console.log("AUTH HEADER:", authHeader);
     if (!authHeader || !authHeader.startsWith("Bearer")) {
       return res
         .status(401)
@@ -19,8 +20,10 @@ const authMiddleware = async (req, res, next) => {
     }
 
     const email = jwtProvider.getEmailFromjwt(token);
+    console.log("EMAIL FROM TOKEN:", email);
 
     const user = await userService.findUserByEmail(email);
+    console.log("USER FOUND:", user);
 
     if (!user) {
       return res

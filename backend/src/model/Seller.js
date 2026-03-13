@@ -56,7 +56,7 @@ const sellerSchema=new mongoose.Schema({
     },
     GSTIN:{
         type:String,
-        required:true,
+        required:false,
 
     },
     role:{

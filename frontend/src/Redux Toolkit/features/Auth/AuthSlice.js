@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { api } from "../../../config/api";
 import { resetUserState } from "../customer/userSlice";
+import { resetSellerAuthState } from "../seller/sellerAuthentication";
 
 const API_URL = "/auth";
 
@@ -128,6 +129,7 @@ export const { logout } = authSlice.actions;
 export const performLogout=()=>async(dispatch)=>{
     dispatch(logout())
     dispatch(resetUserState());
+    dispatch(resetSellerAuthState());
     localStorage.removeItem("jwt");
 }
 export default authSlice.reducer;

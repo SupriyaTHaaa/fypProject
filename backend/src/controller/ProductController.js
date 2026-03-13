@@ -3,19 +3,21 @@ const ProductService = require("../service/ProductService.js");
 class SellerProductController {
   async getProductBySeller(req, res) {
     try {
-      const seller = await req.seller;
-      const products = await ProductService.getProductBySeller(seller._id);
-      return  res.status(200).json(products);
+      if (!req.seller) {
+        return res.status(401).json({ error: "Seller not authenticated" });
+      }
+
+      const products = await ProductService.getProductBySeller(req.seller._id);
+      return res.status(200).json(products);
     } catch (error) {
-      res.status(400).json({ error: error.message });
+      console.error("Error fetching products:", error);
+      res.status(500).json({ error: error.message });
     }
   }
 
   async createProduct(req, res) {
     try {
-      //await createProductSchema.validate(req.body, {abortEarly: false});
-
-      const seller = await req.seller;
+      const seller = req.seller;
       const product = await ProductService.createProduct(req.body, seller);
       return res.status(201).json(product);
     } catch (error) {
@@ -36,7 +38,7 @@ class SellerProductController {
     try {
       const product = await ProductService.updateProduct(
         req.params.productId,
-        req.body
+        req.body,
       );
 
       return res.status(200).json(product);
@@ -48,7 +50,7 @@ class SellerProductController {
   async getProductById(req, res) {
     try {
       const product = await ProductService.findProductById(
-        req.params.productId
+        req.params.productId,
       );
       res.status(200).json(product);
     } catch (error) {

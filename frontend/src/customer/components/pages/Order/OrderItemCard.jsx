@@ -3,11 +3,14 @@ import ReceiptLongIcon from "@mui/icons-material/ReceiptLong";
 import React from "react";
 import { useNavigate } from "react-router";
 
-const OrderItemCard = () => {
-    const navigate = useNavigate();
+const OrderItemCard = ({ orderItem, order }) => {
+  const navigate = useNavigate();
+
   return (
     <div
-      onClick={() => navigate("/account/orders/1/item/1")}
+      onClick={() =>
+        navigate(`/account/orders/${order._id}/item/${orderItem._id}`)
+      }
       className="text-sm bg-white p-5 space-y-4 border border-gray-200 rounded-md cursor-pointer "
     >
       <div className="flex items-center gap-3">
@@ -17,19 +20,26 @@ const OrderItemCard = () => {
           </Avatar>
         </div>
         <div>
-          <h1 className="font-bold hover:bg-sky-200">PENDING</h1>
-          <p>Arriving by 11/03/2026</p>
+          <h1 className="font-bold hover:bg-sky-200">{order.orderStatus}</h1>
+          <p>Arriving by {order.deliveryDate}</p>
         </div>
       </div>
+
       <div className="p-5 bg-sky-50 flex gap-3">
-        <div className="">
-          <img className="w-[70px]" src="/images/b-hoodie.jpg" alt="" />
+        <div>
+          <img
+            className="w-[70px]"
+            src={orderItem.product?.images?.[0] || orderItem.image} // fallback if product.images missing
+            alt={orderItem.title}
+          />
         </div>
         <div className="w-full space-y-2">
-          <h1 className="font-bold">Crystal thread</h1>
-          <p>Black street wear hoodie </p>
+          <h1 className="font-bold">
+            {orderItem.product?.title || orderItem.title}
+          </h1>
+          <p>{orderItem.product?.description || orderItem.description}</p>
           <p>
-            <strong>size : </strong> FREE
+            <strong>size : </strong> {orderItem.size || "FREE"}
           </p>
         </div>
       </div>

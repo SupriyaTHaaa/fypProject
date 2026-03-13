@@ -28,7 +28,8 @@ class OrderService {
 
     for (const [sellerId, cartItems] of Object.entries(itemsBySeller)) {
       const totalOrderPrice = cartItems.reduce(
-        (sum, item) => sum + item.sellingPrice * 100, 0  //accumulator's default price is 0 
+        (sum, item) => sum + item.sellingPrice * 100,
+        0, //accumulator's default price is 0
       );
 
       const totalItem = cartItems.length;
@@ -36,12 +37,20 @@ class OrderService {
       const neworder = new Order({
         user: user._id,
         seller: sellerId,
-        shippingAddress: shippingAddress._id,
+        shippingAddress: {
+          _id: shippingAddress._id,
+          name: shippingAddress.name,
+          mobile: shippingAddress.mobile,
+          address: shippingAddress.address,
+          locality: shippingAddress.locality,
+          city: shippingAddress.city,
+          state: shippingAddress.state,
+          pincode: shippingAddress.pincode,
+        },
         orderItems: [],
         totalMrpPrice: totalOrderPrice,
         totalSellingPrice: totalOrderPrice,
         totalItem: totalItem,
-
       });
 
       const orderItems = await Promise.all(
@@ -59,7 +68,7 @@ class OrderService {
           neworder.orderItems.push(savedOrderItem._id);
 
           return savedOrderItem;
-        })
+        }),
       );
 
       const savedOrder = await neworder.save();
@@ -74,6 +83,7 @@ class OrderService {
     }
 
     const order = await Order.findById(orderId).populate([
+      { path: "user" },
       { path: "seller" },
       { path: "orderItems", populate: { path: "product" } },
       { path: "shippingAddress" },
@@ -109,7 +119,7 @@ class OrderService {
     order.orderStatus = status;
 
     return await Order.findByIdAndUpdate(orderId, order, {
-      new: true,
+      returnDocument: "after",
     }).populate([
       { path: "seller" },
       { path: "orderItems", populate: { path: "product" } },
@@ -120,8 +130,16 @@ class OrderService {
   async cancelOrder(orderId, user) {
     const order = await this.findOrderById(orderId);
 
-    if(user._id.toString()!==order.user.toString()){
-        throw new Error("You cannot cancel this order.")
+    // handle both populated and unpopulated order.user
+    const orderUserId = order.user?._id
+      ? order.user._id.toString()
+      : order.user.toString();
+
+    console.log("order user id:", orderUserId);
+    console.log("req user id:", user._id.toString());
+
+    if (user._id.toString() !== orderUserId) {
+      throw new Error("You cannot cancel this order.");
     }
 
     order.orderStatus = OrderStatus.CANCELLED;
@@ -135,15 +153,15 @@ class OrderService {
     ]);
   }
 
-  async findOrderItemById(orderItemId){
-    if(!mongoose.Types.ObjectId.isValid(orderItemId)){
-        throw new Error("Invalid Order Item ID");
+  async findOrderItemById(orderItemId) {
+    if (!mongoose.Types.ObjectId.isValid(orderItemId)) {
+      throw new Error("Invalid Order Item ID");
     }
 
     const orderItem = await OrderItem.findById(orderItemId).populate("product");
 
-    if (!orderItem){
-        throw new Error("Order Item not found");
+    if (!orderItem) {
+      throw new Error("Order Item not found");
     }
     return orderItem;
   }

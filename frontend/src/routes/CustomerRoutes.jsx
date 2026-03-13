@@ -8,6 +8,7 @@ import Cart from "../customer/components/pages/Cart/Cart";
 import Checkout from "../customer/components/pages/Checkout/Checkout";
 import Profile from "../customer/components/pages/Order/Profile";
 import Footer from "../customer/Footer/Footer";
+import PaymentSuccess from "../customer/components/pages/Checkout/paymentSuccess";
 
 const CustomerRoutes = () => {
   return (
@@ -23,8 +24,9 @@ const CustomerRoutes = () => {
         <Route path="/cart" element={<Cart />} />
         <Route path="/checkout/address" element={<Checkout />} />
         <Route path="/account/*" element={<Profile />} />
+        <Route path="/payment/success" element={<PaymentSuccess />} />
       </Routes>
-  
+
       <Footer />
     </div>
   );

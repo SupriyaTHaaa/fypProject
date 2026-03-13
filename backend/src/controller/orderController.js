@@ -10,12 +10,12 @@ class Ordercontroller {
     const paymentMethod = req.query.paymentMethod || "COD";
 
     try {
-      const user =  req.user;
+      const user = req.user;
       const cart = await CartService.findUserCart(user);
       const orders = await OrderService.createOrder(
         user,
         shippingAddress,
-        cart
+        cart,
       );
 
       let paymentOrder = null;
@@ -24,7 +24,7 @@ class Ordercontroller {
         paymentOrder = await PaymentService.createOrder(
           user,
           orders,
-          paymentMethod
+          paymentMethod,
         );
 
         for (let order of orders) {
@@ -32,16 +32,15 @@ class Ordercontroller {
           await order.save();
         }
 
-        const khaltiLink = await PaymentService.generateKhaltiPaymentLink(
-          paymentOrder
-        );
+        const khaltiLink =
+          await PaymentService.generateKhaltiPaymentLink(paymentOrder);
 
         return res.status(200).json({
           message: "Order created successfully",
           orders,
           paymentOrder,
           paymentMethod,
-          khaltiLink, 
+          khaltiLink,
         });
       } else if (paymentMethod === "COD") {
         for (let order of orders) {
@@ -110,7 +109,7 @@ class Ordercontroller {
 
       const updatedOrder = await OrderService.updateOrderStatus(
         orderId,
-        orderStatus
+        orderStatus,
       );
       return res.status(200).json(updatedOrder);
     } catch (error) {
@@ -121,14 +120,17 @@ class Ordercontroller {
   async cancelOrder(req, res, next) {
     try {
       const { orderId } = req.params;
-      const userId = req.user._id;
-      const cancelOrder = await OrderService.cancelOrder(orderId, userId);
+      console.log("cancelOrder called - orderId:", orderId);
+      console.log("cancelOrder called - user:", req.user._id);
+
+      const cancelOrder = await OrderService.cancelOrder(orderId, req.user);
       return res.status(200).json({
         message: "order cancelled successfully",
         order: cancelOrder,
       });
     } catch (error) {
-      return res.status(401).json({ error: error.message });
+      console.error("cancelOrder ERROR:", error.message); // ← ADD THIS
+      return res.status(500).json({ error: error.message }); // ← change 401 to 500
     }
   }
 
@@ -146,7 +148,7 @@ class Ordercontroller {
       await sendVerificationEmail(
         req.user.email,
         "Payment Received (COD)",
-        `<p>Payment for order ${orderId} collected successfully via Cash on Delivery.</p>`
+        `<p>Payment for order ${orderId} collected successfully via Cash on Delivery.</p>`,
       );
 
       return res.status(200).json({ success: true, order });

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from "react";
 import FilterSection from './FilterSection'
 import FormControl from '@mui/material/FormControl'
 import InputLabel from '@mui/material/InputLabel'
@@ -7,6 +7,9 @@ import MenuItem from '@mui/material/MenuItem'
 import Divider from '@mui/material/Divider'
 import ProductCard from './ProductCard'
 import Pagination from '@mui/material/Pagination'
+import { useParams, useSearchParams } from "react-router";
+import store, { useAppDispatch, useAppSelector } from "../../../../Redux Toolkit/store";
+import { getAllProducts } from "../../../../Redux Toolkit/features/customer/productSlice";
 
 
 
@@ -25,11 +28,23 @@ const product = {
 
 
 const Products = () => {
-    const [sort,setSort]=useState("price_low")
+    const [sort,setSort]=useState("price_low");
+    const {categoryId}=useParams()
+    const [searchParams]=useSearchParams();
+    const product=useAppSelector(store=>store.product)
+
+    const dispatch=useAppDispatch();
+
+    console.log("category id", categoryId, product)
 
     const handleSortProduct=(e)=>{
        setSort(e.target.value)
     }
+
+    useEffect(()=>{
+       dispatch(getAllProducts({}))
+    },[])
+
   return (
     <div className="mt-10">
       <div className="">
@@ -64,12 +79,14 @@ const Products = () => {
           <Divider className="mx-9" />
 
           <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 px-5">
-            {[1, 1, 1, 1, 1].map((item, index) => (
-              <ProductCard key={index} item={product} />
+            {product?.products?.map((item, index) => (
+              <div key={index*3}>
+                <ProductCard item={item} />
+              </div>
             ))}
           </div>
-          <div className='flex flex-col items-center justify-center'>
-            <Pagination count={1} />
+          <div className="flex flex-col items-center justify-center">
+            <Pagination count={product.totalPages} />
           </div>
         </section>
       </div>

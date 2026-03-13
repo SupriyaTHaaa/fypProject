@@ -26,6 +26,10 @@ const Navbar = () => {
   const [showSheet, setShowSheet] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("men");
   const navigate=useNavigate();
+
+  const goToCart = () => {
+    navigate("/cart");
+  };
   return (
     <Box className="sticky top-0 left-0 right-0 bg-indigo-100 shadow-md z-50">
       <div
@@ -93,7 +97,7 @@ const Navbar = () => {
           <IconButton>
             <FavoriteBorderIcon sx={{ fontSize: 29 }} />
           </IconButton>
-          <IconButton>
+          <IconButton onClick={goToCart}>
             <AddShoppingCartIcon sx={{ fontSize: 29 }} />
           </IconButton>
           <Button

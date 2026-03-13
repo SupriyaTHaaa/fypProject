@@ -4,27 +4,30 @@ const jwtProvider = require("../util/jwtProvider");
 const sellerMiddleware = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith("Bearer")) {
-      return res
-        .status(401)
-        .json({ message: "Invalid token, authorization failed" });
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+      return res.status(401).json({ message: "No token provided" });
     }
 
     const token = authHeader.split(" ")[1];
-    if (!token) {
-      return res
-        .status(401)
-        .json({ message: "Invalid token, authorization failed" });
+
+    let email;
+    try {
+      email = jwtProvider.getEmailFromjwt(token);
+    } catch (err) {
+      return res.status(401).json({ message: "Invalid or expired token" });
     }
 
-    const email = jwtProvider.getEmailFromjwt(token);
+    const seller = await sellerService.getSellerByEmail(email);
 
-    const seller = await sellerService.getSellerByEmail(email); // <-- IMPORTANT: await!
+    if (!seller) {
+      return res.status(401).json({ message: "Seller not found" });
+    }
+
     req.seller = seller;
-
     next();
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Seller middleware error:", error);
+    res.status(500).json({ message: "Internal server error in middleware" });
   }
 };
 

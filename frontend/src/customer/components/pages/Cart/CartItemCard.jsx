@@ -5,8 +5,31 @@ import RemoveIcon from "@mui/icons-material/Remove";
 import AddIcon from "@mui/icons-material/Add";
 import CloseIcon from "@mui/icons-material/Close";
 import IconButton from "@mui/material/IconButton";
+import { useAppDispatch } from "../../../../Redux Toolkit/store";
+import { deleteCartItem, updateCartItem } from "../../../../Redux Toolkit/features/customer/cartSlice";
 
-const CartItemCard = () => {
+
+const CartItemCard = ({item}) => {
+  const dispatch = useAppDispatch();
+
+  const handleUpdateCartItem=(quantity)=>{
+    dispatch(updateCartItem(
+      {
+        jwt:localStorage.getItem("jwt"),
+        cartItemId:item._id,
+        quantity
+      }
+    ))
+  }
+
+  const handleRemove=()=>{
+    dispatch(deleteCartItem(
+      {
+        jwt:localStorage.getItem("jwt"),
+        cartItemId:item._id
+      }
+    ))
+  }
   return (
     <div className="border border-gray-300 rounded-md relative">
       {/* Close Button */}
@@ -20,7 +43,7 @@ const CartItemCard = () => {
         <div>
           <img
             className="w-22.5 rounded-md"
-            src="https://i.pinimg.com/736x/b6/86/68/b6866811381753c5936c518828ae92b8.jpg"
+            src={item.product.images[0]}
             alt=""
           />
         </div>
@@ -29,8 +52,7 @@ const CartItemCard = () => {
           <h1 className="font-semibold text-lg">Ghandruk Clothing</h1>
 
           <p className="text-gray-600 font-medium text-sm">
-            Comfortable black hoodie made from premium cotton blend fabric for a
-            soft feel and streetwear style.
+            {item.product.title}
           </p>
 
           <p className="text-gray-400 text-xs">
@@ -42,7 +64,7 @@ const CartItemCard = () => {
           </p>
 
           <p className="text-sm text-gray-500">
-            <strong>Quantity</strong> : 2
+            <strong>Quantity</strong> : {item.quantity}
           </p>
         </div>
       </div>
@@ -51,20 +73,32 @@ const CartItemCard = () => {
 
       <div className="px-5 py-2 flex justify-between items-center">
         <div className="flex items-center gap-2 w-35 justify-between">
-          <Button size="small">
+          <Button
+            disabled={item.quantity === 1}
+            onClick={() => handleUpdateCartItem(item.quantity - 1)}
+            size="small"
+          >
             <RemoveIcon />
           </Button>
 
-          <span className="px-3 font-semibold">{2}</span>
+          <span className="px-3 font-semibold">{item.quantity}</span>
 
-          <Button size="small">
+          <Button
+            onClick={() => handleUpdateCartItem(item.quantity + 1)}
+            size="small"
+          >
             <AddIcon />
           </Button>
         </div>
 
         <div>
-          <p className="text-gray-700 font-semibold">Rs 3000</p>
+          <p className="text-gray-700 font-semibold">Rs {item.sellingPrice} </p>
         </div>
+      </div>
+      <div className="absolute top-1 right-1">
+        <IconButton onClick={handleRemove} color="primary">
+          <CloseIcon/>
+        </IconButton>
       </div>
     </div>
   );

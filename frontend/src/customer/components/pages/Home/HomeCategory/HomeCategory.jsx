@@ -1,11 +1,15 @@
 import React from 'react'
 import HomeCategoryCard from './HomeCategoryCard'
+import { useAppSelector } from '../../../../../Redux Toolkit/store';
 
 const HomeCategory = () => {
+   const categories = useAppSelector(
+     (store) => store.homeCategory.homeCategories?.SHOP_BY_CATEGORIES,
+   );
   return (
     <div className="flex justify-center gap-7 flex-wrap">
-      {[1, 1, 1, 1, 1, 1, 1].map((item) => (
-        <HomeCategoryCard />
+      {categories.map((item) => (
+        <HomeCategoryCard item={item} />
       ))}
     </div>
   );

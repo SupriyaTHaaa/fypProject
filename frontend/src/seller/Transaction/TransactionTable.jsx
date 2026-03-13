@@ -6,8 +6,10 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import { Button, IconButton } from "@mui/material";
-import EditIcon from "@mui/icons-material/Edit";
+import { Chip } from "@mui/material";
+import { useAppDispatch, useAppSelector } from "../../Redux Toolkit/store";
+import { useEffect } from "react";
+import { fetchTransactionsBySeller } from "../../Redux Toolkit/features/seller/transactionSlice";
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
@@ -23,50 +25,121 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
   "&:nth-of-type(odd)": {
     backgroundColor: theme.palette.action.hover,
   },
-  // hide last border
   "&:last-child td, &:last-child th": {
     border: 0,
   },
 }));
 
-function createData(name, calories, fat, carbs, protein) {
-  return { name, calories, fat, carbs, protein };
-}
-
-const rows = [
-  createData("Frozen yoghurt", 159, 6.0, 24, 4.0),
-  createData("Ice cream sandwich", 237, 9.0, 37, 4.3),
-  createData("Eclair", 262, 16.0, 24, 6.0),
-  createData("Cupcake", 305, 3.7, 67, 4.3),
-  createData("Gingerbread", 356, 16.0, 49, 3.9),
-];
+const statusColors = {
+  COMPLETED: "success",
+  PENDING: "warning",
+  FAILED: "error",
+  PROCESSING: "info",
+};
 
 export default function TransactionTable() {
+  const dispatch = useAppDispatch();
+  const { transactions } = useAppSelector((store) => store.transaction);
+
+  useEffect(() => {
+    dispatch(fetchTransactionsBySeller(localStorage.getItem("jwt")));
+  }, []);
+
+  // format date nicely
+  const formatDate = (dateStr) => {
+    if (!dateStr) return "N/A";
+    const date = new Date(dateStr);
+    return (
+      date.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      }) +
+      " " +
+      date.toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+      })
+    );
+  };
+
   return (
     <TableContainer component={Paper}>
-      <Table sx={{ minWidth: 700 }} aria-label="customized table">
+      <Table sx={{ minWidth: 700 }} aria-label="transactions table">
         <TableHead>
           <TableRow>
             <StyledTableCell>Date</StyledTableCell>
-            <StyledTableCell align="right">Customer</StyledTableCell>
-            <StyledTableCell align="right">Order</StyledTableCell>
+            <StyledTableCell>Customer</StyledTableCell>
+            <StyledTableCell>Order ID</StyledTableCell>
+            <StyledTableCell align="right">Order Status</StyledTableCell>
+            <StyledTableCell align="right">Payment</StyledTableCell>
             <StyledTableCell align="right">Amount</StyledTableCell>
           </TableRow>
         </TableHead>
         <TableBody>
-          {rows.map((row) => (
-            <StyledTableRow key={row.name}>
-              <StyledTableCell component="th" scope="row">
-                <div >
-                  <p> January 26,</p>
-                  <p>2025 22:20 PM</p>
-                </div>
+          {transactions && transactions.length > 0 ? (
+            transactions.map((transaction) => (
+              <StyledTableRow key={transaction._id}>
+                {/* Date */}
+                <StyledTableCell>
+                  <p className="text-sm">{formatDate(transaction.date)}</p>
+                </StyledTableCell>
+
+                {/* Customer */}
+                <StyledTableCell>
+                  <p className="font-medium">
+                    {transaction.customer?.fullName || "N/A"}
+                  </p>
+                  <p className="text-xs text-gray-500">
+                    {transaction.customer?.email || ""}
+                  </p>
+                </StyledTableCell>
+
+                {/* Order ID */}
+                <StyledTableCell>
+                  <p className="text-xs text-gray-600">
+                    {transaction.order?._id || "N/A"}
+                  </p>
+                </StyledTableCell>
+
+                {/* Order Status */}
+                <StyledTableCell align="right">
+                  <Chip
+                    label={transaction.order?.orderStatus || "N/A"}
+                    color={
+                      statusColors[transaction.order?.orderStatus] || "default"
+                    }
+                    size="small"
+                  />
+                </StyledTableCell>
+
+                {/* Payment Status */}
+                <StyledTableCell align="right">
+                  <Chip
+                    label={transaction.order?.paymentStatus || "N/A"}
+                    color={
+                      statusColors[transaction.order?.paymentStatus] ||
+                      "default"
+                    }
+                    size="small"
+                  />
+                </StyledTableCell>
+
+                {/* Amount */}
+                <StyledTableCell align="right">
+                  <p className="font-semibold text-green-600">
+                    Rs {(transaction.order?.totalSellingPrice || 0) / 100}
+                  </p>
+                </StyledTableCell>
+              </StyledTableRow>
+            ))
+          ) : (
+            <TableRow>
+              <StyledTableCell colSpan={6} align="center">
+                <p className="text-gray-500 py-5">No transactions found</p>
               </StyledTableCell>
-              <StyledTableCell align="right">{row.calories}</StyledTableCell>
-              <StyledTableCell align="right">{row.fat}</StyledTableCell>
-              <StyledTableCell align="right">Rs 2500</StyledTableCell>
-            </StyledTableRow>
-          ))}
+            </TableRow>
+          )}
         </TableBody>
       </Table>
     </TableContainer>

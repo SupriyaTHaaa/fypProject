@@ -11,6 +11,8 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import PaymentIcon from "@mui/icons-material/Payment";
 import React from 'react'
 import { useNavigate, useLocation } from "react-router-dom";
+import { useAppDispatch } from '../../Redux Toolkit/store';
+import { performLogout } from '../../Redux Toolkit/features/Auth/AuthSlice';
 
 
 const menu = [
@@ -69,10 +71,12 @@ const menu2 = [
 
 const SellerDrawerList = ({toggleDrawer}) => {
     const location=useLocation();
+    const dispatch=useAppDispatch();
 
     const navigate = useNavigate();
 
     const handleLogout=()=>{
+      dispatch(performLogout())
         console.log("handle logout")
     }
 

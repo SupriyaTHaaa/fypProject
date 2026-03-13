@@ -25,6 +25,9 @@ import { kidsLevelThree } from "../../data/Category/level three/kidsLevelThree";
 import { menLevelThree } from "../../data/Category/level three/menLevelThree";
 import { womenLevelThree } from "../../data/Category/level three/womenLevelThree";
 import { shoesLevelThree } from "../../data/Category/level three/shoesLevelThree";
+import { uploadToCloudnary } from "../../util/uploadToCloudnary";
+import { useAppDispatch } from "../../Redux Toolkit/store";
+import { createProduct } from "../../Redux Toolkit/features/seller/sellerProductSlice";
 
 const sizes = [
   "FREE ",
@@ -54,6 +57,7 @@ const categoryThree = {
 
 const AddProducts = () => {
   const [uploadImage, setUploadImage] = useState(false);
+  const dispatch = useAppDispatch();
 
   const formik = useFormik({
     initialValues: {
@@ -61,10 +65,10 @@ const AddProducts = () => {
       description: "",
       mrpPrice: "",
       sellingPrice: "",
-      quantity: "",
+      quantity: 2,
       color: "",
       images: [
-        "https://static.vecteezy.com/system/resources/thumbnails/057/068/323/small/single-fresh-red-strawberry-on-table-green-background-food-fruit-sweet-macro-juicy-plant-image-photo.jpg",
+        
       ],
       category: "",
       category2: "",
@@ -72,11 +76,23 @@ const AddProducts = () => {
       sizes: "",
     },
     onSubmit: (value) => {
+      const jwt=localStorage.getItem("jwt")
+      dispatch(createProduct({jwt, request:value}))
       console.log(value);
     },
   });
 
-  const handleImageChange = () => {
+  const handleImageChange = async (event) => {
+    const file = event.target.files[0];
+
+    setUploadImage(true);
+
+    const image = await uploadToCloudnary(file);
+
+    formik.setFieldValue("images", [...formik.values.images, image]);
+
+    setUploadImage(false);
+
     console.log("handle image change");
   };
   const handleRemoveImage = () => {

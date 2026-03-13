@@ -8,6 +8,7 @@ import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { Button, IconButton } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
+import store, { useAppSelector } from "../../Redux Toolkit/store";
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
@@ -33,15 +34,8 @@ function createData(name, calories, fat, carbs, protein) {
   return { name, calories, fat, carbs, protein };
 }
 
-const rows = [
-  createData("Frozen yoghurt", 159, 6.0, 24, 4.0),
-  createData("Ice cream sandwich", 237, 9.0, 37, 4.3),
-  createData("Eclair", 262, 16.0, 24, 6.0),
-  createData("Cupcake", 305, 3.7, 67, 4.3),
-  createData("Gingerbread", 356, 16.0, 49, 3.9),
-];
-
 export default function ProductTable() {
+  const { sellerProduct } = useAppSelector((store) => store);
   return (
     <TableContainer component={Paper}>
       <Table sx={{ minWidth: 700 }} aria-label="customized table">
@@ -56,25 +50,26 @@ export default function ProductTable() {
           </TableRow>
         </TableHead>
         <TableBody>
-          {rows.map((row) => (
-            <StyledTableRow key={row.name}>
+          {sellerProduct.products.map((item) => (
+            <StyledTableRow key={item.id}>
               <StyledTableCell component="th" scope="row">
                 <div className="flex gap-1 flex-wrap">
-
-                    { [1,1,1,1,].map((item,index)=>  <img className="w-20" src="/images/b-hoodie.jpg" alt=""/>)}
+                  {item.images?.map((img, index) => (
+                    <img className="w-20" src={img} alt="" />
+                  ))}
                 </div>
               </StyledTableCell>
-              <StyledTableCell align="right">{row.calories}</StyledTableCell>
-              <StyledTableCell align="right">{row.fat}</StyledTableCell>
-              <StyledTableCell align="right">{row.carbs}</StyledTableCell>
+              <StyledTableCell align="right">{item.title}</StyledTableCell>
+              <StyledTableCell align="right">N₨{item.mrpPrice}</StyledTableCell>
               <StyledTableCell align="right">
-                <Button size="small">
-                    in_stock
-                </Button>
+                N₨{item.sellingPrice}
+              </StyledTableCell>
+              <StyledTableCell align="right">
+                <Button size="small">in_stock</Button>
               </StyledTableCell>
               <StyledTableCell align="right">
                 <IconButton color="primary" className="bg-[skyblue]">
-                    <EditIcon/>
+                  <EditIcon />
                 </IconButton>
               </StyledTableCell>
             </StyledTableRow>

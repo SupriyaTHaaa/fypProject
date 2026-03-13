@@ -2,6 +2,7 @@ import React from 'react'
 import { useNavigate } from 'react-router';
 
 const ClothesCategoryCard = ({item}) => {
+  console.log("clothes item", item)
   const navigate = useNavigate();
   return (
     <div>

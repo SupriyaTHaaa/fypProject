@@ -14,25 +14,18 @@ const LoginForm = () => {
   const navigate = useNavigate();
   const auth = useAppSelector((state) => state.auth);
 
-  // Formik with validation using Yup
   const formik = useFormik({
-    initialValues: {
-      email: "",
-      otp: "",
-    },
+    initialValues: { email: "", otp: "" },
     validationSchema: Yup.object({
       email: Yup.string().email("Invalid email").required("Email is required"),
-      otp: auth.otpSent
-        ? Yup.string().required("OTP is required")
-        : Yup.string(),
+      otp: Yup.string().required(auth.otpSent ? "OTP is required" : ""),
     }),
     onSubmit: (values) => {
       dispatch(signin({ ...values, navigate }));
-      console.log(values);
     },
   });
 
-  const handleSentOtp = () => {
+  const handleSendOtp = () => {
     if (!formik.values.email) {
       formik.setFieldError("email", "Email is required");
       return;
@@ -51,7 +44,7 @@ const LoginForm = () => {
       bgcolor="white"
     >
       <h1 className="text-2xl font-bold text-center mb-4">Login</h1>
-      <form onSubmit={formik.handleSubmit}>
+      <form>
         <Box mb={2}>
           <TextField
             fullWidth
@@ -82,9 +75,8 @@ const LoginForm = () => {
           <Button
             fullWidth
             variant="contained"
-            color="primary"
-            type="submit"
-            onClick={auth.otpSent ? formik.handleSubmit : handleSentOtp}
+            type="button"
+            onClick={auth.otpSent ? formik.handleSubmit : handleSendOtp}
           >
             {auth.otpSent ? "Login" : "Send OTP"}
           </Button>

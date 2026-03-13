@@ -5,6 +5,9 @@ import BecomeSellerStep1 from "./BecomeSellerStep1";
 import BecomeSellerStep2 from "./BecomeSellerStep2";
 import BecomeSellerStep3 from "./BecomeSellerStep3";
 import BecomeSellerStep4 from "./BecomeSellerStep4";
+import { useAppDispatch } from "../../Redux Toolkit/store";
+import { signup } from "../../Redux Toolkit/features/Auth/AuthSlice";
+import { createSeller } from "../../Redux Toolkit/features/seller/sellerAuthentication";
 
 const steps = [
   " Mobile ",
@@ -15,6 +18,8 @@ const steps = [
 
 const SellerAccountForm = () => {
   const [activeStep, setActiveStep] = React.useState(0);
+  const dispatch = useAppDispatch();
+
   const formik = useFormik({
     initialValues: {
       mobile: "",
@@ -45,7 +50,10 @@ const SellerAccountForm = () => {
       password: "",
     },
     onSubmit: (values) => {
+      
       console.log(values);
+
+      dispatch(createSeller(values))
     },
   });
 

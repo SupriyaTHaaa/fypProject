@@ -3,18 +3,16 @@ const PaymentStatus = require("../domain/PaymentStatus");
 const PaymentOrder = require("../model/PaymentOrder");
 
 class PaymentService {
-  async createOrder(user, orders, paymentMethod) {
-    if (paymentMethod !== "KHALTI") return null;
-
-    const amount = orders.reduce(
-      (sum, order) => sum + order.totalSellingPrice,
-      0
+  async createOrder(user, cartItems, paymentMethod) {
+    const amount = cartItems.reduce(
+      (sum, item) => sum + (item.totalSellingPrice || item.price || 0),
+      0,
     );
 
     const paymentOrder = new PaymentOrder({
       amount,
       user: user._id,
-      orders: orders.map((order) => order._id),
+      orders: cartItems,
       paymentMethod,
       status: PaymentStatus.PENDING,
     });
@@ -40,37 +38,38 @@ class PaymentService {
 
   async generateKhaltiPaymentLink(paymentOrder) {
     try {
-      const isTest = process.env.KHALTI_SECRET_KEY.includes("simulated");
-
-      if (isTest) {
-        return {
-          payment_url: `https://khalti.com/simulated/payment/${paymentOrder._id}`,
-          pidx: "simulated_pidx_12345",
-          message: "Simulated test payment link",
-        };
-      }
+      console.log("Generating Khalti link for order:", paymentOrder._id);
+      console.log("Amount in paisa:", paymentOrder.amount * 100);
+      console.log(
+        "Using secret key:",
+        process.env.KHALTI_SECRET_KEY?.slice(0, 15) + "...",
+      );
 
       const response = await axios.post(
-        "https://khalti.com/api/v2/payment/initiate/",
+        "https://dev.khalti.com/api/v2/epayment/initiate/", // ← v2 URL
         {
-          amount: paymentOrder.amount , 
-          order_id: paymentOrder._id,
-          product_name: "Order Payment",
-          return_url: "http://localhost:3000/payment-success",
+          return_url: `http://localhost:5173/payment/success?paymentOrderId=${paymentOrder._id}`, // ← your Vite port
+          website_url: "http://localhost:5173",
+          amount: paymentOrder.amount * 100, // NPR to paisa
+          purchase_order_id: paymentOrder._id.toString(),
+          purchase_order_name: "Order Payment",
         },
         {
           headers: {
             Authorization: `Key ${process.env.KHALTI_SECRET_KEY}`,
             "Content-Type": "application/json",
           },
-        }
+        },
       );
 
-      return response.data;
-
+      console.log("Khalti link generated:", response.data);
+      return response.data.payment_url; // ← return just the URL string
     } catch (err) {
-      console.error("Error generating KHALTI link:", err.message);
-      throw new Error("Failed to create KHALTI payment link");
+      console.error("Khalti link error:", err.response?.data || err.message);
+      throw new Error(
+        "Failed to create Khalti payment link: " +
+          JSON.stringify(err.response?.data || err.message),
+      );
     }
   }
 }
