@@ -1,19 +1,18 @@
-import React from 'react'
-import { Route, Routes } from 'react-router'
-import HomePage from '../seller/HomePage/HomePage'
-import Products from '../seller/Products/Products'
-import AddProducts from '../seller/Products/AddProducts'
-import Order from '../customer/components/pages/Order/Order'
-import Orders from '../seller/Orders/Orders'
-import Account from '../seller/Account/Account'
-import Payment from '../seller/Payment/Payment'
-import Transaction from '../seller/Transaction/Transaction'
+import React from "react";
+import { Route, Routes } from "react-router";
+import Products from "../seller/Products/Products";
+import AddProducts from "../seller/Products/AddProducts";
+import Orders from "../seller/Orders/Orders";
+import Account from "../seller/Account/Account";
+import Payment from "../seller/Payment/Payment";
+import Transaction from "../seller/Transaction/Transaction";
+import Dashboard from "../seller/SellerDashboard/Dashboard"; 
 
 const SellerRoutes = () => {
   return (
     <div>
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<Dashboard />} />{" "}
         <Route path="/products" element={<Products />} />
         <Route path="/add-product" element={<AddProducts />} />
         <Route path="/orders" element={<Orders />} />
@@ -23,6 +22,6 @@ const SellerRoutes = () => {
       </Routes>
     </div>
   );
-}
+};
 
-export default SellerRoutes
+export default SellerRoutes;

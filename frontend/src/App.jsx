@@ -21,14 +21,15 @@ import { useAppDispatch, useAppSelector } from "./Redux Toolkit/store";
 import { useEffect } from "react";
 import { fetchUserProfile } from "./Redux Toolkit/features/customer/userSlice";
 import { fetchSellerProfile } from "./Redux Toolkit/features/seller/sellerSlice";
-
+import { fetchHomeCategories, createHomeCategories } from "./Redux Toolkit/features/customer/HomeCategorySlice";
 import { homeCategories } from "./data/homeCategories";
-import { createHomeCategories } from "./Redux Toolkit/features/customer/HomeCategorySlice";
+
 
 
 function App() {
   const dispatch = useAppDispatch();
   const auth = useAppSelector((state) => state.auth);
+
 
   useEffect(() => {
     const jwt = localStorage.getItem("jwt");
@@ -38,10 +39,15 @@ function App() {
     }
   }, [auth.jwt, dispatch]);
 
-  useEffect(() => {
-    dispatch(createHomeCategories(homeCategories));
-  }, [dispatch]);
+ useEffect(() => {
+   dispatch(fetchHomeCategories());
+ }, [dispatch]);
 
+  fetch("http://localhost:8081/home/home-category")
+    .then((r) => r.json())
+    .then(console.log)
+    .catch(console.error);
+    
   return (
     <ThemeProvider theme={customTheme}>
       {/* <NavBar /> */}
@@ -75,6 +81,7 @@ function App() {
       </Routes> */}
       {/* <Profile /> */}
       {/* <Footer /> */}
+      
     </ThemeProvider>
   );
 }

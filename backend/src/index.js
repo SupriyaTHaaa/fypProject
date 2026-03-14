@@ -31,6 +31,7 @@ const sellerReportRoutes = require("./routers/SellerReportRoutes.js");
 const transactionRoutes = require("./routers/TransactionRoutes.js");
 
 const homeCategoryRoutes = require("./routers/HomeCategoryRoutes.js");
+const couponRoutes = require("./routers/CouponRoutes.js");
 const dealRoutes=require("./routers/DealRoutes.js");
 
 app.use("/auth",authRouters);
@@ -52,6 +53,7 @@ app.use("/api/transactions", transactionRoutes);
 app.use("/admin", adminRoutes);
 
 app.use("/home", homeCategoryRoutes);
+app.use("/api/coupons", couponRoutes);
 app.use("/admin/deals", dealRoutes);
 
 const startServer = async () => {

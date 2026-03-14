@@ -9,6 +9,7 @@ import CheckroomIcon from "@mui/icons-material/Checkroom";
 import CategoryIcon from "@mui/icons-material/Category";
 import LocalOfferIcon from "@mui/icons-material/LocalOffer";
 import TableChartIcon from "@mui/icons-material/TableChart";
+import store, { useAppSelector } from "../../Redux Toolkit/store";
 
 const menu = [
   {
@@ -65,6 +66,8 @@ const menu2 = [
 ];
 
 const AdminDrawerList = ({ toggleDrawer }) => {
+  const user=useAppSelector(store=>store.user)
+  console.log('user', user)
   const location = useLocation();
 
   const navigate = useNavigate();
@@ -107,6 +110,8 @@ const AdminDrawerList = ({ toggleDrawer }) => {
         </div>
         <div className="space-y-2">
           <Divider />
+          <h1 className="text-center text-2xl font-semibold"></h1>
+          <Divider />
           {menu2.map((item, index) => (
             <div
               onClick={() => handleClick(item)}
@@ -124,6 +129,8 @@ const AdminDrawerList = ({ toggleDrawer }) => {
                     : item.icon}
                 </ListItemIcon>
                 <ListItemText primary={item.name} />
+
+                {user.user?.fullName}
               </p>
             </div>
           ))}

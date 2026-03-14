@@ -54,16 +54,16 @@ export const fetchSellerReport = createAsyncThunk(
   "sellers/fetchSellerReport",
   async (jwt, { rejectWithValue }) => {
     try {
-      const response = await api.get(`/api${API_URL}/report`, {
+      const response = await api.get(`/api/seller/report`, {
         headers: {
           Authorization: `Bearer ${jwt}`,
         },
       });
-      console.log("fetch seller report error", error);
+      console.log("fetch seller report", response.data); // ← fixed, removed error
       return response.data;
     } catch (error) {
       console.log("fetch seller report error", error);
-      return rejectWithValue(error.response.data.message);
+      return rejectWithValue(error.response?.data?.message || error.message);
     }
   },
 );

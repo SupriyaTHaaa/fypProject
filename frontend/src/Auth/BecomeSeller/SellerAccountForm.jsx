@@ -6,8 +6,8 @@ import BecomeSellerStep2 from "./BecomeSellerStep2";
 import BecomeSellerStep3 from "./BecomeSellerStep3";
 import BecomeSellerStep4 from "./BecomeSellerStep4";
 import { useAppDispatch } from "../../Redux Toolkit/store";
-import { signup } from "../../Redux Toolkit/features/Auth/AuthSlice";
 import { createSeller } from "../../Redux Toolkit/features/seller/sellerAuthentication";
+import { useNavigate } from "react-router";
 
 const steps = [
   " Mobile ",
@@ -19,6 +19,7 @@ const steps = [
 const SellerAccountForm = () => {
   const [activeStep, setActiveStep] = React.useState(0);
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
 
   const formik = useFormik({
     initialValues: {
@@ -49,11 +50,23 @@ const SellerAccountForm = () => {
       },
       password: "",
     },
+    
     onSubmit: (values) => {
-      
+      console.log(values);
+      dispatch(createSeller(values)).then((result) => {
+        if (result.meta.requestStatus === "fulfilled") {
+          alert("Account created successfully! Please login.");
+          navigate("/seller/login"); // ← redirect to login
+        } else {
+          alert("Failed to create account: " + result.payload);
+        }
+      });
+    },
+
+    onSubmit: (values) => {
       console.log(values);
 
-      dispatch(createSeller(values))
+      dispatch(createSeller(values));
     },
   });
 

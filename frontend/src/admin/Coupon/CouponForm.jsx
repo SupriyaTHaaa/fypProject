@@ -4,8 +4,12 @@ import { Box, Button, Grid, TextField } from "@mui/material";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import { useAppDispatch } from "../../Redux Toolkit/store";
+import { createCoupon } from "../../Redux Toolkit/features/Admin/CouponSlice";
 
 const CouponForm = () => {
+  const dispatch = useAppDispatch();
+
   const formik = useFormik({
     initialValues: {
       code: "",
@@ -17,6 +21,9 @@ const CouponForm = () => {
 
     onSubmit: (values) => {
       console.log(values);
+      dispatch(
+        createCoupon({ coupon: values, jwt: localStorage.getItem("jwt") }),
+      );
     },
   });
 

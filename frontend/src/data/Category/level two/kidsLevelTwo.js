@@ -5,12 +5,7 @@ export const kidsLevelTwo = [
     name: "Casual Wear",
     categoryId: "kids_casual_wear"
   },
-  {
-    parentCategoryId: "kids",
-    level: 2,
-    name: "School Wear",
-    categoryId: "kids_school_wear"
-  },
+  
   {
     parentCategoryId: "kids",
     level: 2,

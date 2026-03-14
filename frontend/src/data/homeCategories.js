@@ -140,30 +140,59 @@ export const homeCategories = [
       "https://www.menswearr.com/cdn/shop/files/c97c09590448edb46836c170c0c2391c.webp",
   },
   {
-    section: "DEALS",
-    name: "Women party wear",
+    section: "DEAL_CATEGORIES",
+    name: "Women Party Wear",
     image:
       "https://houseoffett.com/cdn/shop/files/1copy2_92480830-83cb-4774-8dac-2717a2045b2b.jpg?v=1749817910",
     categoryId: "women_partyWear",
   },
   {
-    section: "DEALS",
-    name: "Men sleep wear",
+    section: "DEAL_CATEGORIES",
+    name: "Men Formal Suits",
     image:
-      "https://p.globalsources.com/IMAGES/PDT/B1188522390/men-s-pyjamas.jpg?ver=6045789762",
-    categoryId: "men_sleepWear",
+      "https://www.menswearr.com/cdn/shop/files/c97c09590448edb46836c170c0c2391c.webp",
+    categoryId: "men_formalSuits",
   },
   {
-    section: "DEALS",
-    name: "Kids t-shirts",
-    image: "https://www.maayus.com/wp-content/uploads/2025/05/La-tshirt.jpg",
-    categoryId: "kids_t_shirts",
+    section: "DEAL_CATEGORIES",
+    name: "Kids Casual Wear",
+    image:
+      "https://img.kwcdn.com/product/Fancyalgo/VirtualModelMatting/4cc0b068a6b594a2904a315a815f8f07.jpg?imageView2/2/w/500/q/60/format/webp",
+    categoryId: "kids_casualWear",
   },
   {
-    section: "DEALS",
-    name: "kids shoes",
+    section: "DEAL_CATEGORIES",
+    name: "Women Ethnic Wear",
+    image:
+      "https://5.imimg.com/data5/SELLER/Default/2023/12/364983171/NY/OR/SZ/36471756/designer-siquacnce-bridal-anarkali-kurti-set.jpeg",
+    categoryId: "women_ethnicWear",
+  },
+  {
+    section: "DEAL_CATEGORIES",
+    name: "Men Sportswear",
+    image:
+      "https://static.independent.co.uk/s3fs-public/thumbnails/image/2015/04/19/18/fitness-mainpic.jpg",
+    categoryId: "men_sportswear",
+  },
+  {
+    section: "DEAL_CATEGORIES",
+    name: "Women Winterwear",
+    image:
+      "https://hips.hearstapps.com/hmg-prod/images/carhartt-lined-jacket-0258-69431d4807e1e.jpg?crop=0.553xw:0.829xh;0.0765xw,0.122xh&resize=640:*",
+    categoryId: "women_winterWear",
+  },
+  {
+    section: "DEAL_CATEGORIES",
+    name: "Kids Footwear",
     image:
       "https://www.maayus.com/wp-content/uploads/2025/09/tigor-shoes-blue.jpeg.webp",
-    categoryId: "kids_Shoes",
+    categoryId: "kids_footwear",
+  },
+  {
+    section: "DEAL_CATEGORIES",
+    name: "Men Casual Wear",
+    image:
+      "https://i5.walmartimages.com/seo/black-hoodies-for-men-mens-autumn-and-winter-casual-loose-solid-hooded-sweater-top_54ffdedd-50b7-40ed-b544-a5090f9978d3.016bae9bd5bda976b748b11f072fd1b5.jpeg",
+    categoryId: "men_casualWear",
   },
 ];

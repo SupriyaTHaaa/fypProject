@@ -6,6 +6,8 @@ const sellerMiddleware = require("../middlewares/sellerAuthMiddleware");
 
 console.log("Seller Routes Loaded");
 
+router.post("/send/login-otp", sellerController.sendLoginOtp);
+
 router.post("/verify/login-otp", sellerController.verifyLoginOtp);
 
 router.get("/profile", sellerMiddleware,sellerController.getSellerProfile);

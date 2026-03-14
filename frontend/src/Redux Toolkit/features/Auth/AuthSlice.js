@@ -56,7 +56,9 @@ export const signin = createAsyncThunk(
       const response = await api.post(`${API_URL}/signin`, signinRequest);
 
       localStorage.setItem("jwt", response.data.jwt);
-      if (signinRequest.navigate) signinRequest.navigate("/");
+      if (response.data.role == "ROLE_ADMIN") {
+        signinRequest.navigate("/admin");
+      } else signinRequest.navigate("/");
 
       return response.data;
     } catch (error) {
@@ -126,10 +128,10 @@ const authSlice = createSlice({
 
 export const { logout } = authSlice.actions;
 
-export const performLogout=()=>async(dispatch)=>{
-    dispatch(logout())
-    dispatch(resetUserState());
-    dispatch(resetSellerAuthState());
-    localStorage.removeItem("jwt");
-}
+export const performLogout = () => async (dispatch) => {
+  dispatch(logout());
+  dispatch(resetUserState());
+  dispatch(resetSellerAuthState());
+  localStorage.removeItem("jwt");
+};
 export default authSlice.reducer;

@@ -2,11 +2,13 @@ const UserRoles = require("../domain/UserRole");
 const VerificationCode = require("../model/VerificationCode");
 const sellerService = require("../service/sellerService");
 const jwtProvider = require("../util/jwtProvider");
+const sendVerificationEmail = require("../util/sendEmail");
+const generateOTP = require("../util/generateOtp");
 
 class SellerController {
   async getSellerProfile(req, res) {
     try {
-      const profile =  req.seller;
+      const profile = req.seller;
       console.log("profile", profile);
       const jwt = req.headers.authorization.split(" ")[1]; //bearer[0] token[1] =. splitting token from bearer
       const seller = await sellerService.getSellerProfile(jwt);
@@ -49,11 +51,8 @@ class SellerController {
     try {
       const existingSeller = req.seller;
       console.log("Controller req.seller:", existingSeller); // Must print seller document
-      console.log("Controller req.body:", req.body); 
-      const seller = await sellerService.updateSeller(
-        existingSeller,
-        req.body
-      );
+      console.log("Controller req.body:", req.body);
+      const seller = await sellerService.updateSeller(existingSeller, req.body);
       console.log("Controller updatedSeller:", seller);
 
       res.status(200).json(seller);
@@ -64,7 +63,6 @@ class SellerController {
     }
   }
 
-  
   async deleteSeller(req, res) {
     try {
       const seller = await sellerService.deleteSeller(req.params.id);
@@ -81,7 +79,7 @@ class SellerController {
     try {
       const updatedSeller = await sellerService.updateSellerStatus(
         req.params.id,
-        req.params.status
+        req.params.status,
       );
       res.status(200).json(updatedSeller);
     } catch (error) {
@@ -91,6 +89,37 @@ class SellerController {
     }
   }
 
+  async sendLoginOtp(req, res) {
+    try {
+      const { email } = req.body;
+
+      // check seller exists
+      const seller = await sellerService.getSellerByEmail(email);
+      if (!seller) {
+        return res
+          .status(404)
+          .json({ message: "Seller not found with this email" });
+      }
+
+      // generate and save OTP
+      const otp = generateOTP();
+      await VerificationCode.deleteMany({ email }); // clear old OTPs
+      await VerificationCode.create({ email, otp });
+
+      // send email
+      await sendVerificationEmail(
+        email,
+        "Seller Login OTP",
+        `<h3>Your login OTP is: <strong>${otp}</strong></h3><p>Valid for 10 minutes.</p>`,
+      );
+
+      return res.status(200).json({ message: "OTP sent successfully" });
+    } catch (error) {
+      console.log("sendLoginOtp error:", error);
+      res.status(500).json({ message: error.message });
+    }
+  }
+  
   async verifyLoginOtp(req, res) {
     try {
       const { otp, email } = req.body;

@@ -1,9 +1,13 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import Navbar from '../../Common/Navbar'
 import AdminDrawerList from '../Sidebar/AdminDrawerList'
 import AdminRoutes from '../../routes/AdminRoutes'
+import { useAppDispatch } from '../../Redux Toolkit/store'
+import { fetchHomeCategory } from '../../Redux Toolkit/features/Admin/AdminSlice'
 
 const Dashboard = () => {
+  const dispatch = useAppDispatch();
+
   return (
     <div className='min-h-screen'>
       <Navbar DrawerList={AdminDrawerList}/>

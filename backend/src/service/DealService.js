@@ -1,63 +1,37 @@
 const Deal = require("../model/Deal");
-const HomeCategory = require("../model/HomeCategory");
 
 class DealService {
   async getDeals() {
-    return await Deal.find().populate({ path: "category" });
+    return await Deal.find();
   }
 
   async createDeals(deal) {
     try {
-      const category = await HomeCategory.findById(deal.category._id);
-      if (!category) throw new Error("Category not found");
-
       const newDeal = new Deal({
-        ...deal,
-        category: category,
+        discount: deal.discount,
+        category: deal.category,
       });
-      const savedDeal = await newDeal.save();
-      return await Deal.findById(savedDeal._id).populate({ path: "category" });
+      return await newDeal.save();
     } catch (error) {
       throw new Error(error.message);
     }
   }
 
   async updateDeal(deal, id) {
-    // Find the existing deal by ID
-    const existingDeal = await Deal.findById(id).populate({ path: "category" });
+    const existingDeal = await Deal.findById(id);
+    if (!existingDeal) throw new Error("Deal not found");
 
-    if (!existingDeal) {
-      throw new Error("Deal not found");
-    }
-
-    // Prepare update object
-    const updateFields = {};
-
-    // Update discount if provided
-    if (deal.discount !== undefined) updateFields.discount = deal.discount;
-
-    // Update category if provided
-    if (deal.category) {
-      const category = await HomeCategory.findById(deal.category);
-      if (!category) throw new Error("Category not found");
-      updateFields.category = category._id;
-    }
-
-    // Update the deal and return the new document
     const updatedDeal = await Deal.findByIdAndUpdate(
-      existingDeal._id,
-      updateFields,
-      { new: true }
-    ).populate({ path: "category" });
-
+      id,
+      { discount: deal.discount, category: deal.category },
+      { new: true },
+    );
     return updatedDeal;
   }
 
   async deleteDeal(id) {
     const deal = await Deal.findById(id);
-    if (!deal) {
-      throw new Error("Deal not found");
-    }
+    if (!deal) throw new Error("Deal not found");
     await Deal.deleteOne({ _id: id });
   }
 }

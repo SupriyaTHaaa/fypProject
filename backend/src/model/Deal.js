@@ -6,11 +6,9 @@ const { default: mongoose, mongo } = require("mongoose");
      required: true,
    },
    category: {
-     type: mongoose.Schema.Types.ObjectId,
-     ref: "Category",
+     type: String, 
      required: true,
    },
-
  });
 
  const Deal = mongoose.model("Deal", dealSchema);
