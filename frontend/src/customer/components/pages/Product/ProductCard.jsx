@@ -53,7 +53,7 @@ const ProductCard = ({ item }) => {
           {item?.seller?.businessDetails?.businessName || "Unknown Seller"}
         </h2>
 
-        <p className="text-gray-600">{item.name}</p>
+        <p className="text-gray-600">{item.title}</p>
 
         <div className="flex gap-3 items-center leading-none">
           <span className="text-green-600 font-semibold">

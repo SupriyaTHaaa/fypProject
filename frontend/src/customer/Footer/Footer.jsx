@@ -57,22 +57,23 @@ const Footer = () => {
           </ul>
         </div>
 
-        {/* Customer Support */}
+
         <div className="space-y-4">
           <h2 className="text-white font-semibold text-lg">Customer Support</h2>
           <ul className="space-y-2 text-sm">
             {[
-              "FAQ",
-              "Shipping Policy",
-              "Return & Refund Policy",
-              "Privacy Policy",
-              "Terms & Conditions",
+              { label: "FAQ", path: "/faq" },
+              { label: "Shipping Policy", path: "/shipping-policy" },
+              { label: "Return & Refund Policy", path: "/return-policy" },
+              { label: "Privacy Policy", path: "/privacy-policy" },
+              { label: "Terms & Conditions", path: "/terms" },
             ].map((item) => (
               <li
-                key={item}
+                key={item.label}
+                onClick={() => navigate(item.path)}
                 className="cursor-pointer hover:text-white transition-colors"
               >
-                {item}
+                {item.label}
               </li>
             ))}
           </ul>

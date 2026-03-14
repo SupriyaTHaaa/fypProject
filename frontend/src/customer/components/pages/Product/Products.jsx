@@ -19,7 +19,9 @@ const Products = () => {
   const [page, setPage] = useState(1);
   const { categoryId } = useParams();
   const [searchParams] = useSearchParams();
-  const { products, totalPages } = useAppSelector((store) => store.product);
+  const { products, totalPages, loading } = useAppSelector(
+    (store) => store.product,
+  );
   const dispatch = useAppDispatch();
 
   const color = searchParams.get("color") || "";
@@ -35,6 +37,7 @@ const Products = () => {
         minPrice,
         maxPrice,
         pageNumber: page - 1,
+        pageSize: 6,
       }),
     );
   }, [categoryId, sort, color, minPrice, maxPrice, page]);
@@ -73,17 +76,20 @@ const Products = () => {
           <Divider />
 
           <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 px-5">
-            {products?.map((item) => (
-              <ProductCard key={item._id} item={item} />
-            ))}
-            {products?.length === 0 && (
+            {loading ? (
+              <p className="col-span-4 text-center text-gray-500 py-20">
+                Loading...
+              </p>
+            ) : products?.length > 0 ? (
+              products.map((item) => <ProductCard key={item._id} item={item} />)
+            ) : (
               <p className="col-span-4 text-center text-gray-500 py-20">
                 No products found.
               </p>
             )}
           </div>
 
-          <div className="flex flex-col items-center justify-center pb-10">
+          <div className="flex justify-center pb-10">
             <Pagination
               count={totalPages || 1}
               page={page}

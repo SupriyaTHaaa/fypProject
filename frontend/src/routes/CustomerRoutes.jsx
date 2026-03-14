@@ -9,6 +9,11 @@ import Checkout from "../customer/components/pages/Checkout/Checkout";
 import Profile from "../customer/components/pages/Order/Profile";
 import Footer from "../customer/Footer/Footer";
 import PaymentSuccess from "../customer/components/pages/Checkout/paymentSuccess";
+import FAQ from "../customer/components/pages/Static/FAQ";
+import ShippingPolicy from "../customer/components/pages/Static/ShippingPolicy";
+import ReturnPolicy from "../customer/components/pages/Static/ReturnPolicy";
+import PrivacyPolicy from "../customer/components/pages/Static/PrivacyPolicy";
+import Terms from "../customer/components/pages/Static/TermsAndConditions";
 
 const CustomerRoutes = () => {
   return (
@@ -25,8 +30,12 @@ const CustomerRoutes = () => {
         <Route path="/checkout/address" element={<Checkout />} />
         <Route path="/account/*" element={<Profile />} />
         <Route path="/payment/success" element={<PaymentSuccess />} />
+        <Route path="/faq" element={<FAQ />} />
+        <Route path="/shipping-policy" element={<ShippingPolicy />} />
+        <Route path="/return-policy" element={<ReturnPolicy />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/terms" element={<Terms />} />
       </Routes>
-
       <Footer />
     </div>
   );
